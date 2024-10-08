@@ -42,8 +42,7 @@ Its important that the system integrates monitoring services (Azure Application)
 * Preferred Software Programming Language(s): JavaScript (Node.js) will be used for the back-end and HTML/CSS/JavaScript will be used for coding the front-end of the system.
 * Required Development Tools: GitHub flow will be implemented because the branch-based workflow will be used as a strategy. When it comes to monitoring and hosting the application, azure must be used. 
 * Security Requirements: All user data must be encrypted using HTTPS, its important that the system must comply with general data protection regulations.
-* Policy and Regulation: The system must adhere with general local and international banking regulations and data privacy laws. this is because the system is dealing with sensitive client data and privacy is very important.
-
+* Policy and Regulation: The system must adhere with general local and international banking regulations and data privacy laws. this is because the system is dealing with sensitive client data and privacy is very important. 
 
 ## Software Requirements
 ### Functional requirements
