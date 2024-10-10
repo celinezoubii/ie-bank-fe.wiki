@@ -221,6 +221,9 @@ Reference links:
 
 ### Infrastructure Architecture design
 
+<img width="723" alt="Screenshot 2024-10-10 at 6 16 25 PM" src="https://github.com/user-attachments/assets/b37996a9-5ad1-47d3-8755-8bfb258eacb8">
+
+
 <!-- TODO: Draw a diagram that depicts the infrastructure architecture design of the system for each environment. Below, provide a description of all the necessary components, include a description of the configuration that will be enabled for each infrastructure component.
 
 Reference links:
@@ -239,6 +242,7 @@ There should be a mockup for every different view in the application
 -->
 
 ### Environments design
+
 
 <!-- TODO: Describe the environments the proposed system requires: local development environment, cloud  development environment and user acceptance test environment.
 
