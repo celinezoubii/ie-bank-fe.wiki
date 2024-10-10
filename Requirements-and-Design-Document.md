@@ -243,6 +243,65 @@ There should be a mockup for every different view in the application
 
 ### Environments design
 
+The system will run in 3 main environments: 
+
+**1.local developments environment:**
+The local development environment is mainly used by developers, where they write, debug and test the code in an isolated system. This makes sure that the developers editing doesn’t impact the live environment. The local environments should very closely mimic the cloud environment as well. 
+
+**Components: **
+
+* Operating System: macOS, Linux, or Windows 
+
+* Frontend Development: 
+**Framework: **
+1. Vue.js 
+1. Node.js (v18.17.1) 
+1. Package Manager: npm 
+
+* Backend Development: 
+**Framework: **
+1. Flask (Python 3.11.5) 
+1. SQLAlchemy for ORM 
+1. SQLite for lightweight database during development 
+
+* Version Control: Git 
+* Environment Variables: Defined in .env files to configure API URLs, database connections. 
+
+**2.cloud developments environment:**
+Its mainly used to test the system on a cloud platform and be as close to a real production-like setup as possible. The developers integrate and test different features in a more realistic environment than the local one. This environment also for testing between services like the frontend and backend. 
+
+**Components:** 
+
+* Cloud Platform: Azure 
+
+* Frontend: 
+1. Deployed on a platform like Azure App Service 
+
+* Backend: 
+1. Flask application deployed on Azure App Services 
+1. PostgreSQL for database. 
+
+* CI/CD Pipelines: 
+1. Automated testing and deployment pipelines using GitHub Actions 
+
+**3.User Acceptance Testing (UAT) Environment:**
+The UAT is used by stakeholders, business analysists (user/customer) in order to validate that the system meets the requirements. It’s a production-like environment. However, design specifically for testing and validation prior to deployment. 
+
+**Components:**
+
+* Frontend: 
+1. Hosted on the same cloud platform (e.g., Azure App Services). 
+
+* Backend:
+1. Flask application 
+1. PostgreSQL database that uses test data. 
+
+* Environment Variables: 
+1. UAT-specific environment variables to separate this environment from production. 
+
+* CI/CD Pipelines: 
+1. The environment is automatically updated when new features are pushed to the main branch.
+
 
 <!-- TODO: Describe the environments the proposed system requires: local development environment, cloud  development environment and user acceptance test environment.
 
@@ -250,6 +309,15 @@ Describe the purpose of each environments and the components they are made of.
 -->
 
 ### Release strategy
+
+The release strategy ensures a smooth deployment of the code and the infrastructure across all 3 environments (local, cloud and UAT), its main goal is maintaining high quality and minimizing any risk. Its main focus is the process of HOW code moves between the environments. This includes processes such as deployment, testing, approval and version control practices.
+
+1. **Release Workflow Overview Development: **
+1. New features or updated bug fixes are developed locally on thefeature branches. 
+1. Integration Testing (Cloud Development): The changes made are merged into the development branch, this allows the automated CI/CD pipelines to run tests. 
+1. User Acceptance Testing (UAT): Once integration testing is done, the code is merged into the main branch which deploys the app to the UAT environment, the users/customers validate the system in the UAT environment. 
+1. Production: After approval from stakeholders, the code is moved to production
+
 
 <!-- TODO: Describe how you have designed your release strategy. Include a description of the elements you need in order to deploy your code and infrastructure to each of the environments you have defined.
 -->
