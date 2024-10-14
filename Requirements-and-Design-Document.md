@@ -1,7 +1,35 @@
 ## Introduction
 
-### General System Description
+The IE Bank Corp Bank Account Management System is being developed with the purpose of providing a more secure, scalable, and user-friendly platform for user to be able to manage there bank accounts. This system will allow users to create, retrieve, update, and delete their bank accounts with a smooth functionality. The project includes a robust backend, a responsive frontend, and secure data storage using Azure’s cloud infrastructure.
+
 The IE Bank Corb web application is an online platform where users are able to manage their bank accounts. An addition functionality has been added to the system where the users are now able to add a country field every time they create a new bank account. The reason behind this update is to improve account management and expand the range of information collected during the account creation process.
+
+### General System Description
+The system is comprised of the following key components:
+
+1. Backend API Services:
+The backend of this system is developed using Python and the Flask framework. It includes API services in order to handle core bank account operations such as creating, updating, retrieving, and deleting accounts. The API layer then interacts with the PostgreSQL database hosted on Azure for secure data management. The backend also implements authentication and authorization mechanisms to ensure that only authenticated users can access sensitive information.
+
+1. Frontend Application:
+The frontend of the system is developed using Vue.js and BootstrapVue, it offers a functional and user-friendly interface for customers and users to interact with the bank’s services. The frontend allows users to perform actions like viewing account details, creating new accounts, and modifying existing account information. 
+
+1. Database Management:
+Azure PostgreSQL Server is used in the system to ensure secure and scalable storing of the user's data. All customer and account-related data is securely stored and managed in the database, that data is completely deployed and managed via Azure’s cloud infrastructure. The database ensures data consistency, integrity, and security.
+
+1. Cloud Infrastructure & Deployment:
+The whole application including the frontend, backend, and database, is hosted on Microsoft Azure. The infrastructure is managed using Azure Bicep templates for Infrastructure as Code (IaC).The Automated deployments are done for both  Development and User Acceptance Testing (UAT) environments, it uses GitHub Actions for easier and continuous integration and continuous delivery (CI/CD). For the UAT environment, the capacity includes an Azure PostgreSQL Flexible Server (Standard_B1ms tier) and an Azure App Service Plan for Linux (Basic Service Plan, B1 tier).
+
+1. Automated Testing and Quality Assurance:
+The system incorporates a very strong and efficient testing framework to ensure that code changes do not introduce regressions. Pytest is used for backend unit and functional tests, Jest and Vue are both used for testing the frontend. Both the frontend and backend are integrated with GitHub Actions.
+
+1. Security and Compliance:
+The system ensures compliance with industry-standard security protocols. It incorporates data encryption, secure API access, and proper session management to prevent unauthorized access. The infrastructure is designed to comply with GDPR regulations and PCI DSS standards, given the sensitivity of customer banking data.
+
+1. Development and UAT Environments:
+The system is deployed in two main environments:
+
+* Development: Used by the development team to implement and test new features. The Automated workflows using github actions deploy new changes to this environment for continuous integration.
+* User Acceptance Testing (UAT): This environment is used for final testing before the system is deployed to production. UAT is an environment that very acts very similarly to actual production environment. Automated workflows are triggered for this environment upon pull requests to the main branch, ensuring that all changes are properly validated before final deployment.
 
 The new functionality includes:
 * Displaying a home page when a user accesses the root URL.
@@ -21,8 +49,8 @@ The IE bank account management system is basically a web-based application, it w
 The users can access the system in order to view their bank account details and the expected amount of users when the system is launched would be around 1000 concurrent users. The system should be ready and scalable enough to support growth over the next couple of years. 
 
 Relevant software components:
-* Front-end: HTML, CSS, JavaScript
-* Back-end: Node.js or a similar server-side technology
+* Front-end: Vue.js and BootstrapVue
+* Back-end:  Python with the Flask framework, Node.js 
 * Database: PostgreSQL for storing user data 
 Its important that the system integrates monitoring services (Azure Application) in order to track the system’s performance and error handling. 
 
@@ -47,35 +75,35 @@ Its important that the system integrates monitoring services (Azure Application)
 ## Software Requirements
 ### Functional requirements
 1. User Registration: Simple page where users can create a new account by providing specific personal details (name, email, phone number) and uploading valid identity documents. 
-1. Login and Authentication:** Users should be able to log in to their account using their email and password. The system will support multi-factor authentication (MFA) to ensure extra safety. 
+1. Login and Authentication: Users should be able to log in to their account using their email and password. The system will support multi-factor authentication (MFA) to ensure extra safety. 
 1. Password Reset: Users can reset their password by receiving a password reset link directly through email. 
 1. Account Management: Users must be able to view different elements in their accounts such as viewing current balances, transaction history, and account settings. 
-1. Deposit Funds: Users must be able to deposit funds into their already existing accounts or new account using linked credit/debit cards or bank transfers. 
-1. Withdraw Funds: Users must be able to withdraw funds from their account to a linked bank account. 
-1. Transfer Funds: Users should be able to transfer money between their different accounts and transfer to other accounts. 
-1. Bill Payments: Users must be able to pay utility bills and other services from their accounts. 
-1. Transaction History: users should be able to view a details history of all of their transactions and filter them by date and time.
-1. Notifications: Users must receive notifications for certain actions such as log ins, recent transactions, offers and any update to their account. 
-1. Account Locking: the account should automatically lock after five failed login attempts, the user can unlock via a security link with verification steps. 
-1. Generate Bank Statements: Users must have the option to download a pdf of of their bank statements. 
-1. Invalid Country Error: the system should recognize when an invalid country has been selected and show an error image. 
-1. Edit Country Field: Users should be able to edit the country field for accounts created before the update. 
-1. Drop Down-List of Countries: The system should provide a drop down list of countries to make it easier for the users to select the country of their choice. 
-1. Search Bar: There should be search bar for the drop-down list of the country choice to make searing for a country possible for the users. 
-1. Edit Personal Information: Users should be able to edit their personal information. 
-1. Account Balance: Users should be able to view the account balance in a clear way.
+1. List All Accounts: Administrators can view all created accounts in a structured format.
+1. Login/Authentication: Users must log in securely before accessing account details.
+1. API for External Systems: Expose REST APIs for external systems to integrate with the bank account management system.
+1. Frontend Dashboard: The application will feature a Vue.js-based dashboard for managing accounts.
+1. Data Validation: Ensure that all user inputs are validated for correctness and security.
+1. Error Handling: Provide meaningful error messages in case of failures.
+1. Database Encryption: Store sensitive user data (such as account numbers) securely in the database.
+1. Deployment Automation: Automate the deployment process using GitHub Actions.
+1. Environment Separation: Development and UAT environments must be isolated with different credentials and database instances.
+1. Session Timeout: Implement session management with automatic timeouts for inactive users.
+1. Audit Logging: Track user actions (e.g., account creation, deletion) for audit purposes.
+1. Backup and Restore: Support backup and restore functionality for the database.
+1. Cross-Origin Resource Sharing (CORS): Enable CORS to allow frontend-backend communication.
+1. Database Scalability: Ensure the database can scale horizontally with increasing account data.
+1. Performance Monitoring: Provide real-time performance monitoring using Azure's built-in tools.
+1. Responsive UI: Ensure the frontend works seamlessly across devices.
 
 ### Non-functional requirements
 
 #### Security
 
-1. Data Encryption: User sensitive data is encrypted such as personal information and account numbers using transport layer security.
-
-1. Authentication Mechanisms: Strong passwords and multi-factor authentication for administrative reasons and to ensure security of users. 
-
-1. Audit Logging: All user actions related to financial transactions or administrative activities must be logged. Logs should be immutable and stored securely for auditing and compliance purposes. 
-
-1. Session Management: User sessions must be handles securely where if an inactive session would require the users to re-log in.
+1. Role-Based Access Control (RBAC): Implement access control to restrict unauthorized access to the different parts of the system.
+1. SSL Encryption: All web traffic between the users and the system will be encrypted using SSL/TLS.
+1. Database Security: PostgreSQL must have restricted access, encryption in transit and at rest.
+1. Azure Active Directory (AAD) Integration: Allow authentication using Azure AD for internal users.
+1. Environment-Specific Secrets: Store all sensitive information in environment-specific secrets using GitHub Secrets and Azure Key Vault.
 
 #### Availability and reliability
 
@@ -323,12 +351,76 @@ The release strategy ensures a smooth deployment of the code and the infrastruct
 -->
 
 ## Software Quality Assurance (SQA)
+The Software Quality Assurance (SQA) process makes sure that the developed system is correlated to the defined quality standards and that it  functions as expected as well as that it meets all business requirements. The SQA process includes planning, managing, testing, and reporting on various quality aspects of the system. The SQA mainly cover code quality, functional correctness, performance and security.
+
+**Main SQA Activities**
+1. Code Review:
+
+Peer code reviews are done and maintained for every single major feature of the system. The code is continuously examined to make sure its aligned with the standards and requirements of the business/customer. Here, tools like Flake8 are used to enforce coding standards and notice issues.
+
+1. Automated Testing:
+
+Automated unit, integration, and functional tests are run through GitHub Actions on every single code push and pull request. Here, pytest is used to conduct unit testing on the backend API, while Jest and Vue Test Utils are used to validate frontend functionality.
+Continuous Integration (CI) makes sure that the the code is tested on each commit automatically.
+
+1. Test Coverage Analysis:
+
+Test coverage tools are integrated to make sure that critical parts of the application are covered by tests. 
+
+1. Functional Testing:
+
+Functional tests mainly focuses on ensuring that the system performs core functions like creating, retrieving, updating, and deleting accounts as expected. 
+
+1. Performance Testing:
+
+Performance benchmarks are done to ensure that the system meets performance expectations. Here, tools like Postman or Apache JMeter are used to simulate API load.
+
+1. Security Audits:
+
+Regular security audits are done to identify vulnerabilities, especially when it comes to sensitive data such as bank account information. 
 
 ### Test plan
 
-<!-- TODO: The following Test Plan sections contain a project-specific description of testing for this project.
-- Testing Approach: A general overview of the plan for testing the entire system is given here. Included are how each major group of software features will be tested, major testing activities, techniques, and testing tools to be used.
-- Tests to be Performed: This describe a detailed explanation of the tests that have been planned for the product.
+The testing approach implemented for this system mainly focuses on the backend API, this is to make sure that the most importat functionalities are working properly and meet the user's expectations. The functionality of the APIs will be tested without diving into their internal structures instead it will focus on validating the API responses, data integrity, and error handling.
 
-Given the limited time and resources available for testing in this assignment, limit the scope to the tests to be performed on the backend API
--->
+Testing techniques to be used include:
+
+* Unit Testing: To verify that single individual functions within the API work as expected.
+1. Test Account Model:
+Verify that an account can be created when the user enters valid personal information (name, currency, country), it also makes sure that the optional attributes such as balance have default values.
+1. Test Input Validation:
+It validates that an error message is sent if a required field is left empty, or when incorrect information has been inputted by the user. 
+
+* Functional Testing: To ensure that the main API's functionalities, such as creating, retrieving, updating, and deleting bank accounts, work as expected.
+1. Test Create Account API:
+Sends a POST request to /accounts with valid account data and verifies that the response status code is 201 (Created) and the account is saved in the database, otherwise (missing fields/invalid data) send a 400 (Bad Request) error.
+
+1. Test Retrieve Account API:
+Sends a GET request to /accounts/<id> to retrieve an account by the account ID and makes sure that the correct account data is returned.
+The test for an invalid account ID responds with a  404 (Not Found) error.
+
+1. Test Update Account API:
+Send a PUT request to /accounts/<id> with the updated account details and responses with a 200 (OK) status code and the data is updated in the database, otherwise (invalid data) proper error handling  is done.
+
+1. Test Delete Account API:
+Send a DELETE request to /accounts/<id> in order to delete an account, if successful return a 200 (OK) status code and the account is removed from the database, otherwise, ensure a 404 (Not Found) error is returned.
+
+* Integration Testing: To test the integration of the API with the database, making sure that interaction between the API and PostgreSQL is well.
+1. Database Integration:
+Verifies that the API successfully communicates with the PostgreSQL database, ensuring data is coherent across all CRUD operations.
+1. API-Datastore Interaction:
+Makes sure that account data is correctly stored, retrieved, and modified in the database depending on user requests.
+
+* Error Handling Testing: To ensure that the system appropriately handles and returns errors in case of invalid inputs or system issues.
+1. Invalid Data Input:
+Tests API endpoints with invalid data and ensure error handling.
+1. Non-existent Resources:
+Verifies that requests to retrieve, update, or delete non-existent accounts return appropriate error messages (404 Not Found).
+
+Testing tools:
+
+Pytest: For backend unit and functional testing.
+Postman or curl: For manually testing API requests and responses.
+Flake8: For code linting to ensure coding standards are met.
+
+
